@@ -12,6 +12,7 @@ import static org.jboss.pnc.rest.configuration.SwaggerConstants.SERVER_ERROR_DES
 import static org.jboss.pnc.rest.configuration.SwaggerConstants.SUCCESS_CODE;
 import static org.jboss.pnc.rest.configuration.SwaggerConstants.SUCCESS_DESCRIPTION;
 
+import javax.annotation.security.PermitAll;
 import javax.annotation.security.RolesAllowed;
 import javax.validation.Valid;
 import javax.ws.rs.BeanParam;
@@ -52,9 +53,14 @@ public interface UserEndpoint {
 
     /**
      * {@value GET_CURRENT_USER_DESC}
-     * 
+     *
+     * Identity introspection: callers use this to discover who they are and which roles they hold, so it must not
+     * require a role itself. Authentication is still enforced by SecurityConstraintFilter, which returns 401 for
+     * anonymous callers.
+     *
      * @return
      */
+    @PermitAll
     @Operation(
             summary = GET_CURRENT_USER_DESC,
             responses = {
@@ -75,9 +81,13 @@ public interface UserEndpoint {
     /**
      * {@value LOGIN_REDIRECT_DESC}
      *
+     * Open to any authenticated user, matching the {@code **} auth-constraint web.xml declares for
+     * {@code /v2/users/login/*}: a user without pnc-users still needs to be able to complete login.
+     *
      * @param redirectPath The path to redirect to after authentication
      * @return HTTP 302 redirect response
      */
+    @PermitAll
     @Operation(
             summary = LOGIN_REDIRECT_DESC,
             responses = {
@@ -98,9 +108,13 @@ public interface UserEndpoint {
     /**
      * {@value LOGOUT_REDIRECT_DESC}
      *
+     * Open to any authenticated user, matching the {@code **} auth-constraint web.xml declares for
+     * {@code /v2/users/logout/*}: a user without pnc-users still needs to be able to log out.
+     *
      * @param redirectPath The path to redirect to after logout
      * @return HTTP 302 redirect response
      */
+    @PermitAll
     @Operation(
             summary = LOGOUT_REDIRECT_DESC,
             responses = {
