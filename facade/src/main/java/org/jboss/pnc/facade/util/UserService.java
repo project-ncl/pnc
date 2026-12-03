@@ -6,6 +6,9 @@ package org.jboss.pnc.facade.util;
 
 import static org.jboss.pnc.spi.datastore.predicates.UserPredicates.withUserName;
 
+import java.util.Collections;
+import java.util.Set;
+
 import javax.enterprise.context.RequestScoped;
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
@@ -76,6 +79,20 @@ public class UserService {
         LoggedInUser currentUser = authenticationProvider.getLoggedInUser(httpServletRequest);
         logger.trace("LoggedInUser: {}.", currentUser);
         return currentUser.isUserInRole(role);
+    }
+
+    /**
+     * Roles of the logged-in user, as resolved from the authentication provider. Prefer this over repeated
+     * {@link #hasLoggedInUserRole(String)} calls when several roles are checked for the same request: every call
+     * re-reads the identity from the provider.
+     *
+     * @return the roles of the logged-in user, never null
+     */
+    public Set<String> getLoggedInUserRoles() {
+        logger.trace("Getting current user roles using authenticationProvider: {}.", authenticationProvider.getId());
+        LoggedInUser currentUser = authenticationProvider.getLoggedInUser(httpServletRequest);
+        Set<String> roles = currentUser.getRole();
+        return roles == null ? Collections.emptySet() : roles;
     }
 
     private User getOrCreate(LoggedInUser loggedInUser, String username) {
