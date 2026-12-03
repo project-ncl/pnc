@@ -18,7 +18,8 @@ import org.jboss.pnc.facade.util.UserService;
 
 /**
  * Post-matching JAX-RS filter that enforces authentication (401). Role-based authorization (403) is handled by
- * RESTEasy's built-in SecurityInterceptor via the {@code resteasy.role.based.security} context parameter in web.xml.
+ * RESTEasy's built-in SecurityInterceptor via the {@code resteasy.role.based.security} context parameter in web.xml;
+ * this filter installs the {@link LoggedInUserSecurityContext} that interceptor checks the roles against.
  */
 @Provider
 @Priority(10)
@@ -50,5 +51,9 @@ public class SecurityConstraintFilter implements ContainerRequestFilter {
         if (!userService.isUserLoggedIn()) {
             throw new NotAuthorizedException("Authorization required to access this resource.");
         }
+
+        // RESTEasy's SecurityInterceptor reads this context data, so it must be set before it runs (priority 2000)
+        requestContext.setSecurityContext(
+                new LoggedInUserSecurityContext(requestContext.getSecurityContext(), userService));
     }
 }
