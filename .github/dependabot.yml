@@ -12,12 +12,11 @@ updates:
     # a compromised new version
     cooldown:
       default-days: 7
-      # Exclude our own repos from cooldown
-      # https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-
+      # Exclude our own repos from cooldown (match org.group:xyz and org.group.subgroup:xyz)
       exclude:
         - "org.jboss.da:*"
-        - "org.jboss.pnc*:*"        # match org.jboss.pnc:xyz and org.jboss.pnc.group:xyz
-        - "org.commonjava*:*"       # match org.commonjava:xyz and org.commonjava.group:xyz
+        - "org.jboss.pnc*:*"
+        - "org.commonjava*:*"
     ignore:
       # NOTE: for Maven, Dependabot treats "versions" entries as Maven version requirements, so
       # a pattern like "6.x" is the literal version "6.x" and matches nothing. Use Maven range
@@ -130,6 +129,16 @@ updates:
       # (NCL-9445) or EAP is upgraded to a release that supports a newer Keycloak.
       - dependency-name: "org.keycloak:keycloak-core"
         update-types: ["version-update:semver-major"]
+      # Stay on Quarkus 3.x until we migrate to 4.x. Minor/patch updates still flow.
+      # Both groupIds and BOM + plugin are listed because repos use different combinations.
+      - dependency-name: "io.quarkus.platform:quarkus-bom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.quarkus.platform:quarkus-maven-plugin"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.quarkus:quarkus-bom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "io.quarkus:quarkus-maven-plugin"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions" # Also update Github actions
     directory: "/"
     schedule:
@@ -139,5 +148,10 @@ updates:
     # a compromised new version
     cooldown:
       default-days: 7
+      # Exclude our own shared actions repo from cooldown
       exclude:
         - "project-ncl/shared-github-actions/*"
+    groups:
+      shared-github-actions:
+        patterns:
+          - "project-ncl/shared-github-actions/*"
