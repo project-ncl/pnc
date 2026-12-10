@@ -17,7 +17,7 @@
 
   <groupId>org.jboss.pnc</groupId>
   <artifactId>parent</artifactId>
-  <version>4.0.1</version>
+  <version>4.0.2-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>pnc</name>
@@ -78,7 +78,7 @@
   <scm>
     <connection>scm:git:https://github.com/project-ncl/pnc.git</connection>
     <developerConnection>scm:git:git@github.com:project-ncl/pnc.git</developerConnection>
-    <tag>4.0.1</tag>
+    <tag>master</tag>
     <url>https://github.com/project-ncl/pnc/</url>
   </scm>
 
