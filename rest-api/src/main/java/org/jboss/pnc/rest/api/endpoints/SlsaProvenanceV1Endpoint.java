@@ -38,7 +38,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @Client
-@RolesAllowed({ USERS, USERS_ADMIN })
+@RolesAllowed({ USERS_BUILD_READ, USERS, USERS_ADMIN })
 public interface SlsaProvenanceV1Endpoint {
 
     static final String A_ID = "ID of the artifact";
