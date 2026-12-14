@@ -7,7 +7,7 @@
       "name" : "Apache 2.0",
       "url" : "http://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version" : "4.0.1-SNAPSHOT"
+    "version" : "4.0.2-SNAPSHOT"
   },
   "servers" : [ {
     "url" : "/pnc-rest",
