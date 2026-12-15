@@ -9,6 +9,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.jboss.pnc.constants.UserRoles.USERS;
 import static org.jboss.pnc.constants.UserRoles.USERS_ADMIN;
+import static org.jboss.pnc.constants.UserRoles.USERS_ARTIFACT_READ;
 import static org.jboss.pnc.constants.UserRoles.USERS_BUILD_READ;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 
 import javax.ws.rs.ForbiddenException;
 import javax.ws.rs.GET;
+import javax.ws.rs.Path;
 import javax.ws.rs.container.ContainerRequestContext;
 import javax.ws.rs.container.ContainerRequestFilter;
 import javax.ws.rs.container.ResourceInfo;
@@ -38,8 +40,9 @@ import org.mockito.ArgumentCaptor;
 /**
  * Exercises RESTEasy's real {@link RoleBasedSecurityFeature} against {@link SlsaProvenanceV1Endpoint}.
  *
- * Every provenance method (by build id, by artifact id and by artifact digest, redacted or not) must be reachable by
- * a service account that only reads builds ({@code USERS_BUILD_READ}), as well as by regular users and admins.
+ * Provenance looked up by build id must be reachable by a service account that only reads builds
+ * ({@code USERS_BUILD_READ}); provenance looked up by artifact id or digest must be reachable by a service account that
+ * only reads artifacts ({@code USERS_ARTIFACT_READ}). Every method must be reachable by regular users and admins.
  */
 public class SlsaProvenanceV1EndpointSecurityTest {
 
@@ -61,12 +64,28 @@ public class SlsaProvenanceV1EndpointSecurityTest {
     }
 
     @Test
-    public void provenanceShouldBeReachableWithBuildReadRole() throws Exception {
-        for (Method method : provenanceMethods()) {
+    public void buildProvenanceShouldBeReachableOnlyWithBuildReadRole() throws Exception {
+        assertThat(buildMethods()).hasSize(2);
+        for (Method method : buildMethods()) {
             ContainerRequestFilter filter = authorizationFilterFor(method);
 
             assertThatCode(() -> applyWithRoles(filter, USERS_BUILD_READ)).as(method.getName())
                     .doesNotThrowAnyException();
+            assertThatThrownBy(() -> applyWithRoles(filter, USERS_ARTIFACT_READ)).as(method.getName())
+                    .isInstanceOf(ForbiddenException.class);
+        }
+    }
+
+    @Test
+    public void artifactProvenanceShouldBeReachableOnlyWithArtifactReadRole() throws Exception {
+        assertThat(artifactMethods()).hasSize(4);
+        for (Method method : artifactMethods()) {
+            ContainerRequestFilter filter = authorizationFilterFor(method);
+
+            assertThatCode(() -> applyWithRoles(filter, USERS_ARTIFACT_READ)).as(method.getName())
+                    .doesNotThrowAnyException();
+            assertThatThrownBy(() -> applyWithRoles(filter, USERS_BUILD_READ)).as(method.getName())
+                    .isInstanceOf(ForbiddenException.class);
         }
     }
 
@@ -94,6 +113,18 @@ public class SlsaProvenanceV1EndpointSecurityTest {
     private static List<Method> provenanceMethods() {
         return Arrays.stream(SlsaProvenanceV1Endpoint.class.getDeclaredMethods())
                 .filter(m -> m.isAnnotationPresent(GET.class))
+                .collect(Collectors.toList());
+    }
+
+    private static List<Method> buildMethods() {
+        return provenanceMethods().stream()
+                .filter(m -> m.getAnnotation(Path.class).value().startsWith("/builds/"))
+                .collect(Collectors.toList());
+    }
+
+    private static List<Method> artifactMethods() {
+        return provenanceMethods().stream()
+                .filter(m -> m.getAnnotation(Path.class).value().startsWith("/artifacts"))
                 .collect(Collectors.toList());
     }
 

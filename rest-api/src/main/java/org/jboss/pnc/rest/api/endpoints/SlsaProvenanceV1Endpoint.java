@@ -38,7 +38,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @Client
-@RolesAllowed({ USERS_BUILD_READ, USERS, USERS_ADMIN })
+@RolesAllowed({ USERS, USERS_ADMIN })
 public interface SlsaProvenanceV1Endpoint {
 
     static final String A_ID = "ID of the artifact";
@@ -75,6 +75,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/artifacts/id/{id}")
+    @RolesAllowed({ USERS_ARTIFACT_READ, USERS, USERS_ADMIN })
     Provenance getFromArtifactId(@Parameter(description = A_ID) @PathParam("id") @NotBlank String id);
 
     /**
@@ -97,6 +98,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/artifacts")
+    @RolesAllowed({ USERS_ARTIFACT_READ, USERS, USERS_ADMIN })
     Provenance getFromArtifactDigest(
             @Parameter(description = FILTER_SHA256_DESC) @QueryParam("sha256") String sha256,
             @Parameter(description = FILTER_MD5_DESC) @QueryParam("md5") String md5,
@@ -122,6 +124,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/builds/id/{id}")
+    @RolesAllowed({ USERS_BUILD_READ, USERS, USERS_ADMIN })
     Provenance getFromBuildId(@Parameter(description = B_ID) @PathParam("id") @NotBlank String id);
 
     /**
@@ -144,6 +147,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/artifacts/id/{id}/redacted")
+    @RolesAllowed({ USERS_ARTIFACT_READ, USERS, USERS_ADMIN })
     Provenance getFromArtifactIdRedacted(@Parameter(description = A_ID) @PathParam("id") @NotBlank String id);
 
     /**
@@ -166,6 +170,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/artifacts/redacted")
+    @RolesAllowed({ USERS_ARTIFACT_READ, USERS, USERS_ADMIN })
     Provenance getFromArtifactDigestRedacted(
             @Parameter(description = FILTER_SHA256_DESC) @QueryParam("sha256") String sha256,
             @Parameter(description = FILTER_MD5_DESC) @QueryParam("md5") String md5,
@@ -191,6 +196,7 @@ public interface SlsaProvenanceV1Endpoint {
                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))) })
     @GET
     @Path("/builds/id/{id}/redacted")
+    @RolesAllowed({ USERS_BUILD_READ, USERS, USERS_ADMIN })
     Provenance getFromBuildIdRedacted(@Parameter(description = B_ID) @PathParam("id") @NotBlank String id);
 
 }
