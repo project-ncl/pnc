@@ -18,7 +18,7 @@ jobs:
     call-maven-set-version-job:
       permissions:
         contents: write # needed to push commit and tag back to the repository
-      uses: project-ncl/shared-github-actions/.github/workflows/maven-set-version.yml@af62bc3c8181df77581ddf64859f9bba9129fcad # v0.0.28
+      uses: project-ncl/shared-github-actions/.github/workflows/maven-set-version.yml@fdb1cca052bd9378c4207921f86a86bee651e205 # v0.0.29
       with:
         new_version: ${{ inputs.new_version }}
         ref_for_version: ${{ inputs.ref_for_version }}

@@ -8,7 +8,7 @@ on:
 
 jobs:
     call-snapshot-job:
-      uses: project-ncl/shared-github-actions/.github/workflows/maven-snapshot.yml@af62bc3c8181df77581ddf64859f9bba9129fcad # v0.0.28
+      uses: project-ncl/shared-github-actions/.github/workflows/maven-snapshot.yml@fdb1cca052bd9378c4207921f86a86bee651e205 # v0.0.29
       with:
         project_name: 'project-ncl/pnc'
         java_version: 11
