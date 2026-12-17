@@ -9,7 +9,7 @@ import java.time.ZonedDateTime;
 import javax.enterprise.context.ApplicationScoped;
 
 import org.jboss.pnc.api.dto.ComponentVersion;
-import org.jboss.pnc.environmentdriver.BuildInformationConstants;
+import org.jboss.pnc.common.BuildInformationConstants;
 import org.jboss.pnc.rest.api.endpoints.VersionEndpoint;
 
 @ApplicationScoped

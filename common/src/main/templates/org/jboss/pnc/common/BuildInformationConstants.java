@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: Copyright © 2014 Red Hat, Inc., and individual contributors as indicated by the @author tags.
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.jboss.pnc.environmentdriver;
+package org.jboss.pnc.common;
 
 /**
  * The values in here are auto-generated from Maven plugin maven-replacer-plugin and the template is found in the

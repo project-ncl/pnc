@@ -262,4 +262,48 @@
     </plugins>
   </build>
 
+  <profiles>
+    <!--
+      Used only by the release (see -DpreparationGoals/-DcompletionGoals in .github/workflows/maven-release.yml).
+      maven-release-plugin commits only pom.xml files, so the generated OpenAPI spec (with info.version equal to
+      the project version) has to be committed separately, otherwise the release tag contains the previous
+      SNAPSHOT version of the spec.
+    -->
+    <profile>
+      <id>commit-openapi</id>
+      <activation>
+        <property>
+          <name>openapi.commit</name>
+        </property>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.8.0</version>
+            <executions>
+              <execution>
+                <id>commit-openapi</id>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <!-- same phase as swagger-maven-plugin and declared after it, so it runs after the spec is generated -->
+                <phase>prepare-package</phase>
+                <configuration>
+                  <executable>sh</executable>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments>
+                    <argument>-c</argument>
+                    <argument>git diff --quiet -- pnc-openapi.json pnc-openapi.yaml || git commit -m "Update openapi.* files to ${project.version}" -- pnc-openapi.json pnc-openapi.yaml</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
 </project>

@@ -23,7 +23,11 @@ jobs:
         java_version: 11
         ref_to_release: ${{ inputs.ref_to_release }}
         # Same as the shared default, plus the PNC specific flags used by Jenkins
-        release_command: 'mvn -B -V release:prepare release:perform -DskipTests=true -DtagSuffix=${{ inputs.tag_suffix }} -DpreparationGoals="clean install -DskipTests=true" -DlocalCheckout=true -DpushChanges=false -DcompletionGoals="spotless:apply"'
+        # -Dopenapi.commit activates the 'commit-openapi' profile in rest-api, which commits the regenerated
+        # rest-api/pnc-openapi.{json,yaml}: first at the release version (so the tag has it) and then at the next
+        # SNAPSHOT version. maven-release-plugin itself commits only pom.xml files.
+        # The goals use 'verify' (the release plugin default): 'prepare-package' would regenerate the spec, but the reactor then cannot resolve ear-package:ear for integration-test.
+        release_command: 'mvn -B -V release:prepare release:perform -DskipTests=true -DtagSuffix=${{ inputs.tag_suffix }} -DpreparationGoals="clean verify -DskipTests=true -Dopenapi.commit" -DlocalCheckout=true -DpushChanges=false -DcompletionGoals="spotless:apply clean verify -DskipTests=true -Dopenapi.commit"'
         # Replaces the shared default, which targets the jboss-parent 'central-release' profile and
         # 'central.*' properties. These do not exist in the jboss-parent:37 inherited by PNC; publishing
         # is configured in the root pom (central-publishing-maven-plugin, serverId central-publisher)
