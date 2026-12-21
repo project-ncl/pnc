@@ -264,18 +264,13 @@
 
   <profiles>
     <!--
-      Used only by the release (see -DpreparationGoals/-DcompletionGoals in .github/workflows/maven-release.yml).
-      maven-release-plugin commits only pom.xml files, so the generated OpenAPI spec (with info.version equal to
-      the project version) has to be committed separately, otherwise the release tag contains the previous
-      SNAPSHOT version of the spec.
+      Used only by release:prepare (enabled with -DpreparationProfiles=commit-openapi in
+      .github/workflows/maven-release.yml). maven-release-plugin commits only pom.xml files, so the generated
+      OpenAPI spec (with info.version equal to the project version) has to be committed separately, otherwise the
+      release tag contains the previous SNAPSHOT version of the spec.
     -->
     <profile>
       <id>commit-openapi</id>
-      <activation>
-        <property>
-          <name>openapi.commit</name>
-        </property>
-      </activation>
       <build>
         <plugins>
           <plugin>

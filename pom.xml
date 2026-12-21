@@ -1647,6 +1647,8 @@ SPDX-License-Identifier: Apache-2.0
           <autoVersionSubmodules>true</autoVersionSubmodules>
           <useReleaseProfile>false</useReleaseProfile>
           <releaseProfiles>skip-integration-tests,release,production,auth</releaseProfiles>
+          <!-- release:prepare only: commits the regenerated OpenAPI spec before the tag, see rest-api/pom.xml -->
+          <preparationProfiles>commit-openapi</preparationProfiles>
           <goals>deploy</goals>
         </configuration>
       </plugin>
