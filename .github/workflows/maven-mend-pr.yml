@@ -19,6 +19,7 @@ concurrency:
 jobs:
   scan:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    cache-mode: none
     uses: project-ncl/shared-github-actions/.github/workflows/mend-ci.yml@c01766dcb14243767bb9763d82f437b4ad93e9dd # v0.0.30
     with:
       project_name: 'project-ncl/pnc'
