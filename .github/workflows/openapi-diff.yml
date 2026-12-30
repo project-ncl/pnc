@@ -32,7 +32,7 @@ jobs:
       # Posting PR comment is handled by the companion workflow_run workflow.
       - name: Generate API changelog
         id: changelog
-        uses: oasdiff/oasdiff-action/changelog@df67b70d103a126bd04891f9cbe153c9b960fdc6 # v0.2.7
+        uses: oasdiff/oasdiff-action/changelog@3fe3c9d05cf99c7b9e85983096bba7cfada9d1d9 # v0.2.8
         with:
           base: 'origin/${{ github.base_ref }}:rest-api/pnc-openapi.yaml'
           revision: 'HEAD:rest-api/pnc-openapi.yaml'
